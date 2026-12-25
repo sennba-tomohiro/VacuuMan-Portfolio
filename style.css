@@ -1,0 +1,142 @@
+/* =========================
+   全体のデザイン
+========================= */
+
+body {
+    background-color: #eef6f9;
+    color: #263b49;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.9;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 40px;
+}
+
+/* =========================
+   メインタイトル
+========================= */
+
+h1 {
+    color: #ffffff;
+    background: linear-gradient(120deg, #16465f, #168eb5);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 8px solid #40d5e9;
+}
+
+/* =========================
+   セクション見出し
+========================= */
+
+h2 {
+    color: #174d67;
+    border-left: 6px solid #32c8df;
+    border-bottom: 2px solid #b9dce8;
+    padding: 10px 15px;
+    margin-top: 55px;
+}
+
+h3 {
+    color: #168db3;
+    border-bottom: 1px solid #c5e1e9;
+    padding-bottom: 8px;
+    margin-top: 30px;
+}
+
+/* =========================
+   表
+========================= */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #174d67;
+    color: #ffffff;
+}
+
+th, td {
+    padding: 12px 16px;
+    border: 1px solid #d5e5eb;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #edf7fa;
+}
+
+/* =========================
+   画像・GIF
+========================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* =========================
+   リンク
+========================= */
+
+a {
+    color: #078dbb;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #075c7d;
+    text-decoration: underline;
+}
+
+/* =========================
+   引用・説明
+========================= */
+
+blockquote {
+    background-color: #e0f2f7;
+    border-left: 5px solid #32c8df;
+    padding: 12px 20px;
+    margin: 20px 0;
+}
+
+/* =========================
+   コード
+========================= */
+
+pre {
+    background-color: #193746;
+    color: #e5f5fa;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+code {
+    color: #087fa5;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+
+@media screen and (max-width: 768px) {
+    body {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    h1 {
+        padding: 20px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}

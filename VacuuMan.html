@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>VacuuMan.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="vacuuman-portfolio">VacuuMan-Portfolio</h1>
+<link rel="stylesheet" href="style.css">
+<p>##　目次</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">NO.</th>
+<th style="text-align:left">セクション</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left"><a href="#%E8%87%AA%E5%B7%B1%E7%B4%B9%E4%BB%8B">自己紹介</a></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left"><a href="#%E4%BD%9C%E5%93%81%E6%A6%82%E8%A6%81">作品概要</a></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left"><a href="#%E3%82%B2%E3%83%BC%E3%83%A0%E6%A6%82%E8%A6%81">ゲーム紹介</a></td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:left"><a href="#%E6%8B%85%E5%BD%93%E3%82%B3%E3%83%BC%E3%83%89">担当コード</a></td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left"><a href="#%E6%8A%80%E8%A1%93%E7%B4%B9%E4%BB%8B">技術紹介</a></td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:left"><a href="#%E4%BB%8A%E5%BE%8C%E3%81%AE%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95">今後の実装予定</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-自己紹介">1. 自己紹介</h2>
+<ul>
+<li>
+<p>名前 : 仙波 知裕 (せんば ともひろ)</p>
+</li>
+<li>
+<p>学校 : 河原電子ビジネス専門学校 ゲームクリエイター科</p>
+</li>
+<li>
+<p>メール : ca01254010@st.kawahara.ac.jp</p>
+</li>
+</ul>
+<h2 id="2-作品概要">2. 作品概要</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">項目</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>タイトル</strong></td>
+<td style="text-align:left">VaccuMan</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ジャンル</strong></td>
+<td style="text-align:left">3D アクションゲーム</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>制作人数</strong></td>
+<td style="text-align:left">1人</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>制作期間</strong></td>
+<td style="text-align:left">2026年9月 ～ 現在</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>プレイ人数</strong></td>
+<td style="text-align:left">1人</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>対応ハード</strong></td>
+<td style="text-align:left">PC（Windows 11）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>コントローラー</strong></td>
+<td style="text-align:left">Xbox 360 コントローラー</td>
+</tr>
+</tbody>
+</table>
+<h2 id="リンク">🔗リンク</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">項目</th>
+<th style="text-align:left">リンク</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>GitHub</strong></td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>YouTube</strong></td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="使用ツール">使用ツール</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">カテゴリ</th>
+<th style="text-align:left">ツール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>エンジン</strong></td>
+<td style="text-align:left">学内エンジン(k2Engine)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>エディタ</strong></td>
+<td style="text-align:left">Visual Studio 2026</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>使用言語</strong></td>
+<td style="text-align:left">C++,HTML</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3Dモデル</strong></td>
+<td style="text-align:left">3ds Max 2026</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>エフェクト</strong></td>
+<td style="text-align:left">Effekseer</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>画像編集</strong></td>
+<td style="text-align:left">Adobe Photo shop, Python</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>バージョン管理</strong></td>
+<td style="text-align:left">GitHub,Fork</td>
+</tr>
+</tbody>
+</table>
+<h1 id="3-ゲーム紹介">3. ゲーム紹介</h1>
+<h3 id="コンセプト">🎮コンセプト</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">項目</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>コンセプト</strong></td>
+<td style="text-align:left">掃除機を使って部屋に落ちているごみを集めるアクションゲーム</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>コアループ</strong></td>
+<td style="text-align:left">部屋に落ちているごみをゴミ箱に入れて、部屋を素早く綺麗にする</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>差別化ポイント</strong></td>
+<td style="text-align:left">犬が登場することで掃除をするか犬をケージに格納するかを判断する</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pv">🎥PV</h2>
+<p>ゲームの紹介映像です。
+掃除機でごみを吸う様子、集めたごみをゴミ箱に格納する処理などをまとめて紹介しています。</p>
+<p>動画のURL : https://www.youtube.com/watch?v=qSUyE67EL3I</p>
+<h2 id="４分割エリア">■４分割エリア</h2>
+<ul>
+<li>
+<p>私がこのゲームを非常勤の先生に紹介した際に、「ただ掃除をするだけのゲーム」「今のままだと戦略性があんまりない」というご指摘を受け、ステージのエリアを４分割にする実装をしました。</p>
+</li>
+<li>
+<p>エリア内のゴミが全てなくなるとエリアを確保したことになりゴミをがないことが分かるような仕組みにしました。</p>
+</li>
+<li>
+<p>この実装によりどこのエリアから綺麗にするかという戦略性を持たせることもできました。</p>
+</li>
+</ul>
+<h2 id="確保エフェクト">■確保エフェクト</h2>
+<ul>
+<li>
+<p>エリアを確保したことが分かるように緑の確保エフェクトを実装しました。</p>
+</li>
+<li>
+<p>この実装によりエリア内にごみがないことが分かるようになりました。</p>
+</li>
+</ul>
+<h2 id="犬の格納">■犬の格納</h2>
+<ul>
+<li>
+<p>走り回っている犬を掃除機で吸っている状態で近づくと、犬を掃除機に引っ付けることが出来ます。</p>
+</li>
+<li>
+<p>引っ付けた状態でケージに運ぶことで犬をケージに格納することが出来ます。</p>
+</li>
+<li>
+<p>犬をケージに運んでいる間は、掃除機が使えないのでいつ犬をケージに運ぶのかが大事になっています。</p>
+</li>
+<li>
+<p>移動速度も低下しているので、運ぶのが難しくなっています。</p>
+</li>
+<li>
+<p>ケージに格納することが出来たら、犬がごみを落とさなくなるので掃除に集中することが出来ます。</p>
+</li>
+</ul>
+<h1 id="4-担当コード">4. 担当コード</h1>
+<p>以下は私が担当したコードファイルの一覧です。<br>
+ファイルパスはGameフォルダからの相対パスで記録しています。<br>
+🤖がついているファイルはAIに生成してもらったコードにです。</p>
+<h3 id="gamesourceactor">Game/Source/Actor</h3>
+<p>Actor.h<br>
+Actor.cpp</p>
+<h3 id="gamesourceactorcharacter">Game/Source/Actor/Character</h3>
+<p>Character.h<br>
+Character.cpp</p>
+<h3 id="gamesourceactorstage">Game/Source/Actor/Stage</h3>
+<p>Stage.h<br>
+Stage.cpp<br>
+Trash.h<br>
+Trash.cpp<br>
+🤖TrashManager.h<br>
+🤖TrashManager.cpp</p>
+<h3 id="gamesourceactorvacuumcleaner">Game/Source/Actor/VacuumCleaner</h3>
+<p>VacuumCleaner.h<br>
+VacuumCleaner.cpp</p>
+<h3 id="gamesourceactorcharacterplayer">Game/Source/Actor/Character/Player</h3>
+<p>Player.h<br>
+Player.cpp</p>
+<h3 id="gamesourceactorcharacterdog">Game/Source/Actor/Character/Dog</h3>
+<p>🤖Dog.h<br>
+🤖Dog.cpp</p>
+<h3 id="gamecage">Game/Cage</h3>
+<p>Cage.h<br>
+Cage.cpp</p>
+<h3 id="gamecleanrate">Game/CleanRate</h3>
+<p>🤖CleanRate.h<br>
+🤖CleanRate.cpp</p>
+<h3 id="gamecountdown">Game/CountDown</h3>
+<p>CountDown.h<br>
+CountDown.cpp</p>
+<h3 id="gameeffectmanager">Game/EffectManager</h3>
+<p>EffectManager.h<br>
+EffectManager.cpp</p>
+<h3 id="gamefaketrash">Game/FakeTrash</h3>
+<p>🤖FakeTrash.h<br>
+🤖FakeTrash.cpp</p>
+<h3 id="gamegamecamera">Game/GameCamera</h3>
+<p>GameCamera.h<br>
+GameCamera.cpp</p>
+<h3 id="gamegamescene">Game/GameScene</h3>
+<p>Game.h<br>
+Game.cpp<br>
+GameClear.h<br>
+GameClear.cpp<br>
+GameOver.h<br>
+GameOver.cpp<br>
+🤖LoadingScene.h<br>
+🤖LoadingScene.cpp<br>
+Title.h<br>
+Title.cpp</p>
+<h3 id="gamegametimer">Game/GameTimer</h3>
+<p>GameTimer.h<br>
+GameTimer.cpp</p>
+<h3 id="gameheldtrashui">Game/HeldTrashUI</h3>
+<p>🤖HeldTrashUI.h<br>
+🤖HeldTrashUI.cpp</p>
+<h3 id="gamepause">Game/Pause</h3>
+<p>🤖Pause.h<br>
+🤖Pause.cpp<br>
+🤖SoundPause.h<br>
+🤖SoundPause.cpp</p>
+<h3 id="gamescore">Game/Score</h3>
+<p>Score.h<br>
+Score.cpp</p>
+<h3 id="gamesoundmanager">Game/SoundManager</h3>
+<p>SoundManager.h<br>
+SoundManager.cpp</p>
+<h3 id="gametrasnsform">Game/TrasnsForm</h3>
+<p>TransForm.h<br>
+TransForm.cpp</p>
+<h3 id="gametrashbox">Game/TrashBox</h3>
+<p>TrashBox.h<br>
+TrashBox.cpp</p>
+<h3 id="gamek2engine">Game/k2Engine</h3>
+<p>🤖AnimSpriteRender.h<br>
+🤖AnimSpriteRender.cpp</p>
+<h1 id="5技術紹介">5.技術紹介</h1>
+<h3 id="円形ゲージ">◉.円形ゲージ</h3>
+<ul>
+<li>円形ゲージを実装するために、まずゲージの背景画像を作成しました。</li>
+<li>Pythonを使用して、ゲージの進行部分となる画像を3.6度(360÷100)に切り取って作成しました。</li>
+<li>Pythponを使用することで、度数を変更しても対応することが出来ます。</li>
+<li>作成した画像を少しずつ回転させ、ゴミを捨てた割合に応じて描画することで、円形ゲージを表現しました。</li>
+</ul>
+<h3 id="gifアニメーションの再生">🎥.GIFアニメーションの再生</h3>
+<ul>
+<li>ロード中に掃除機を動かすため、AnimSpriteRenderクラスを作成しました。</li>
+<li>GIFを直接扱えないため、29枚の連番DDS画像を時間経過に合わせて切り替えることで、アニメーションを再現しています。</li>
+<li>時間経過でコマを切り替え、Gif画像の再生が終わるとゲームが始まるようにしました。</li>
+<li>ロード処理を分割して実行することで、1フレームごとの負荷を減らし、アニメーションが止まらないような工夫をしました。</li>
+<li>連番パスをsprintf_sと%02dを使い、anim_01.dds〜anim_29.dds のパスをループで生成し、ファイルを1つずつ書く手間を削減しました。</li>
+</ul>
+<h3 id="ゴミを置く場所の判定">◌.ゴミを置く場所の判定</h3>
+<ul>
+<li>空中から真下にレイを飛ばし、最初に当たった高さが床 〜カーペットら「上に何もない」と判定し、ごみを設置。</li>
+<li>中心+上下左右の5点すべてが床ならOK(ゴミの半径ぶん家具に食い込まないように判定)</li>
+<li>他のゴミと50以上離す(距離の2乗で比較し、sqrtを省いて高速化)ようにしている。</li>
+<li>100回まで引き直し、置ける場所が見つからなければ生成しない(無限ループの防止)</li>
+</ul>
+
+</body>
+</html>
