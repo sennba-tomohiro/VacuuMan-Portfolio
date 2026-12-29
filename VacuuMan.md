@@ -1,12 +1,9 @@
 # VacuuMan-Portfolio
 <link rel="stylesheet" href="style.css">
-
-
 ### 掃除機で部屋を綺麗にする3Dアクションゲーム
-![プレイ動画](movie/mainGame.gif)
+<img src="movie/mainGame.gif" alt="VaccuManのゲームプレイ画面" width="512" height="288">
 
 ## ゲームコンセプト
-
 掃除機を使って部屋に落ちているゴミを集め、
 ゴミ箱に捨てて部屋をきれいにする3Dアクションゲームです。  
 
@@ -28,7 +25,6 @@
 - 学校 : 河原電子ビジネス専門学校 ゲームクリエイター科
 
 - メール : ca01254010@st.kawahara.ac.jp
-
 
  ## 2. 作品概要
 
@@ -77,120 +73,142 @@
 
 ## ■４分割エリア
 
-![4分割エリア](movie/DivideArea.gif)
- - 私がこのゲームを非常勤の先生に紹介した際に、「ただ掃除をするだけのゲーム」「今のままだと戦略性があんまりない」というご指摘を受け、ステージのエリアを４分割にする実装をしました。
+<img src="movie/DivideArea.gif" width="512" height="288">　　
 
- - エリア内のゴミが全てなくなるとエリアを確保したことになりゴミがないことが分かるような仕組みにしました。
+>① **実装したきっかけ**  
+ > 私がこのゲームを紹介した際に非常勤の先生から「ただ掃除をするだけのゲームで、戦略性が少ない」というフィードバックををいただきました。
 
- - この実装によりどこのエリアから綺麗にするかという戦略性を持たせることもできました。
+>② **実装したこと**  
+>ステージを4つのエリアに分割し、エリア内のゴミをすべて回収すると、そのエリアを確保できる仕組みを実装しました。
+
+>③ **実装したことによる効果**  
+>この実装により、どのエリアから掃除するかをプレイヤー自身が判断できるようになり、戦略性を持たせることができました。
 
 ## ■確保エフェクト
-![確保エフェクト](movie/CleanArea.gif)
- - エリアを確保したことが分かるように緑の確保エフェクトを実装しました。
+<img src="movie/CleanArea.gif" width="512" height="288">
 
- - この実装によりエリア内にゴミがないことが分かるようになりました。
+>① **実装したきっかけ**  
+ > エリア内のゴミをすべて回収しても、エリアを確保したことが分かりにくいというフィードバックを頂きました。
+
+>② **実装したこと**  
+>エリアを確保したことが分かるような緑の確保エフェクトを実装しました。
+
+>③ **実装したことによる効果**  
+>  この実装により、エリアを確保したことが一目で分かるようになり、どのエリアの掃除が完了しているのかが分かりやすくなりました。
 
 ## ■犬の格納
-### 吸い込み
-![犬を吸い込み](movie/Dog_Suction.gif)
-  - 走り回っている犬を掃除機で吸っている状態で近づくと、犬を掃除機に引っ付けることが出来ます。    
-### 犬の運搬
-![犬の運搬](movie/Dog_Carry.gif)
- - 犬をケージに運んでいる間は、掃除機が使えないのでいつ犬をケージに運ぶのかが大事になっています。
 
- - 移動速度も低下しているので、運ぶのが難しくなっています。  
-### 犬の格納  
-![犬の格納](movie/Dog_Store.gif)
+<div style="display: flex; gap: 20px;">
 
- - ケージに格納することが出来たら、犬がゴミを落とさなくなるので掃除に集中することが出来ます。
+  <div>
+    <p>① 犬の吸い込み</p>
+    <img src="movie/Dog_Suction.gif" width="350">
+  </div>
 
+  <div>
+    <p>② 犬の運搬</p>
+    <img src="movie/Dog_Carry.gif" width="350">
+  </div>
+
+</div>
+
+<div style="margin-top: 20px;">
+
+  <p>③ 犬の格納</p>
+  <img src="movie/Dog_Store.gif" width="512">
+
+</div>
+
+>① **実装したきっかけ**  
+> 犬が走り回ることでゴミが増え続けるため、
+> 犬の行動を止められる仕組みが必要だと思いました。
+
+>②　**実装したこと**  
+>掃除機で吸い込みながら犬に近づくと、犬を掃除機の先端にくっつけられる仕組みを実装しました。  
+
+>③ **実装したことによる効果**  
+> 犬を捕まえてケージに戻すという行動が増え、
+> 掃除を優先するか犬への対応を優先するかという
+> 戦略性を生み出すことができました。
 
 ## 4. 担当コード
 以下は私が担当したコードファイルの一覧です。  
 ファイルパスはGameフォルダからの相対パスで記録しています。  
 🤖がついているファイルはAIに生成してもらったコードです。
 
-
-
-
 <details>
 <summary>自分で実装したファイル一覧</summary>
 
-### Game/Source/Actor
-
-Actor.h  \
+### Source/Actor
+Actor.h   
 Actor.cpp
 
-### Game/Source/Actor/Stage
-
+### Source/Actor/Stage
 Stage.h  
 Stage.cpp
 
-### Game/Source/Actor/VacuumCleaner
-
+### Source/Actor/VacuumCleaner
 VacuumCleaner.h  
-
 VacuumCleaner.cpp
 
-
-### Game/Source/Actor
+### Source/Actor
 Actor.h  
 Actor.cpp
 
-### Game/Source/Actor/Character  
+### Source/Actor/Character  
 Character.h  
 Character.cpp
 
-### Game/Source/Actor/Stage  
+### Source/Actor/Stage  
 Stage.h  
 Stage.cpp  
 Trash.h  
 Trash.cpp  
 
-### Game/Source/Actor/VacuumCleaner
+### Source/Actor/VacuumCleaner
 VacuumCleaner.h  
 VacuumCleaner.cpp  
 
-### Game/Source/Actor/Character/Player
+### Source/Actor/Character/Player
 Player.h  
 Player.cpp  
-### Game/Cage
+### Cage
 Cage.h  
 Cage.cpp
 
-### Game/CountDown
+### CountDown
 CountDown.h  
 CountDown.cpp
 
-### Game/EffectManager
+### EffectManager
 EffectManager.h  
 EffectManager.cpp
 
-### Game/GameScene
+### GameScene
 Game.h  
 Game.cpp  
 GameClear.h  
 GameClear.cpp  
 GameOver.h  
 GameOver.cpp  
- 
+
 Title.h  
 Title.cpp
 
-### Game/GameTimer
+### GameTimer
 GameTimer.h  
 GameTimer.cpp
 
-### Game/Score
+### Score
 Score.h  
 Score.cpp
-### Game/SoundManager
+### SoundManager
 SoundManager.h  
 SoundManager.cpp
-### Game/TransForm
+### TransForm
 TransForm.h  
 TransForm.cpp
-### Game/TrashBox
+### TrashBox
 TrashBox.h  
 TrashBox.cpp
 
@@ -203,7 +221,7 @@ Cage.cpp
 <details>
 <summary>🤖AIを活用したファイル一覧</summary>
 
-### Game/Source/Actor/Character/Dog
+### Source/Actor/Character/Dog
 
 Dog.h
 Dog.cpp
@@ -212,7 +230,7 @@ Dog.cpp
 - 確認したこと：犬の移動先の決定、移動処理、ゴミの発生タイミング、ケージに戻した際の動作を確認しました。
 - 修正・調整：実際のゲーム画面で犬の移動速度やゴミの発生タイミングを調整し、掃除の妨害要素として機能するようにしました.
 
-### Game/Source/Actor/Stage
+### Source/Actor/Stage
 
 TrashManager.h
 TrashManager.cpp
@@ -221,7 +239,7 @@ TrashManager.cpp
 - 確認したこと： ゴミの配置数や生成位置、削除後の管理状態を確認しました。
 - 修正・調整： 実際のゲーム画面でゴミの配置を確認し、ステージ内に適切に配置されるよう調整しました。
 
-### Game/Pause
+### Pause
 Pause.h  
 Pause.cpp    
 - AIへの指示： ポーズ画面の表示・非表示や、ゲームの一時停止・再開を行い、選ばれていない箇所を暗くする処理の実装を依頼しました。
@@ -237,7 +255,7 @@ SoundPause.cpp
 
 
 
-### Game/CleanRate
+### CleanRate
 CleanRate.h  
 CleanRate.cpp
 
@@ -245,7 +263,7 @@ CleanRate.cpp
 - 確認したこと： ゴミを捨てた際に達成率が正しく増加するか、クリア条件の判定が正しく行われるかを確認しました。
 - 修正・調整： ゴミを捨てたタイミングで達成率が更新されるように調整しました。
 
-### Game/GameCamera
+### GameCamera
 GameCamera.h  
 GameCamera.cpp
 
@@ -253,7 +271,7 @@ GameCamera.cpp
 - 確認したこと： カメラがどの位置から、画面の表示位置が適切か確認しました。
 - 修正・調整： プレイヤーとカメラの位置関係を確認し、ゲーム画面が見やすくなるよう調整しました。
 
-### Game/k2Engine
+### k2Engine
 AnimSpriteRender.h  
 AnimSpriteRender.cpp
 
@@ -261,7 +279,7 @@ AnimSpriteRender.cpp
 - 確認したこと： 画像の切り替わる順番や再生速度、ループ処理を確認しました。
 - 修正・調整： 実際のゲーム画面で動作を確認し、ロード処理とゲーム開始のタイミングを調整しました。
 
-### Game/HeldTrashUI
+### HeldTrashUI
 HeldTrashUI.h  
 HeldTrashUI.cpp　
 
@@ -269,13 +287,13 @@ HeldTrashUI.cpp　
 - 確認したこと： ゴミを吸い込んだ際やゴミ箱に捨てた際に、所持数が正しく更新されるか確認しました。
 - 修正・調整： ゴミの所持状態とUIの表示が一致するように調整しました。
 
-### Game/FakeTrash
+### FakeTrash
 FakeTrash.h  
 FakeTrash.cpp　　
 - AIへの指示： 犬が発生させる偽物のゴミを管理し、通常のゴミとは異なる処理を行う仕組みの実装を依頼しました。
 - 確認したこと： 偽物のゴミが通常のゴミと区別され、意図した動作をするか確認しました。
 - 修正・調整： 通常のゴミと誤認しないよう、吸い込みや判定の処理を調整しました。
-### Game/GameScene
+### GameScene
 LoadingScene.h  
 LoadingScene.cpp 
 
@@ -285,31 +303,59 @@ LoadingScene.cpp
 </details>
 
 ## 5. 技術紹介
-### ◉.円形ゲージ
+### ◉円形ゲージ
 ![円形ゲージ](sprite/gauge.png)
+> **実装理由**
+>
+> - ゴミを捨てた量に応じて上昇する達成率を、プレイヤーが直感的に把握できるようにするためです。
 
-- 円形ゲージを実装するために、まずゲージの背景画像を作成します。
-- 次にPythonを使用して、ゲージの進行部分となる画像を3.6度(360÷100)に切り取って作成します。
-- Pythonを使用することで、度数を変更しても対応することが出来ます。
-- 作成した画像を少しずつ回転させ、ゴミを捨てた割合に応じて描画することで、円形ゲージを表現しました。
+>**実装方法**
+>- 円形ゲージを実装するために、まずゲージの背景画像を作成します。  
+>- 次にPythonを使用して、ゲージの進行部分となる画像を3.6度(360÷100)に切り取って作成します。
+>- Pythonを使用することで、度数を変更しても対応することが出来ます。
+>- 作成した画像を少しずつ回転させ、ゴミを捨てた割合に応じて描画することで、円形ゲージを表現しました。
 
-### 🎥.GIFアニメーションの再生
+>**実装したことによる効果**
+> - 現在の達成率を視覚的に把握できるようになりました。
+> - クリア条件までの進行状況が分かりやすくなりました。
+
+
+### 🎥GIFアニメーションの再生
 ![Gifアニメーションの再生](sprite/loading_flow.png)
 
+>**実装理由**
+>- ロード中であることをプレイヤーに視覚的に伝えたいと思ったため。
+>- 待ち時間中にもゲームの世界観を感じられるようにしたかったため。  
 
-- ロード中に掃除機を動かすため、AnimSpriteRenderクラスを作成しました。
-- GIFを直接扱えないため、29枚の連番DDS画像を時間経過に合わせて切り替えることで、アニメーションを再現しています。
-- 時間経過でコマを切り替え、Gif画像の再生が終わるとゲームが始まるようにしました。
-- ロード処理を分割して実行することで、1フレームごとの負荷を減らし、アニメーションが止まらないような工夫をしました。
-- 連番パスをsprintf_sと%02dを使い、anim_01.dds〜anim_29.dds のパスをループで生成し、ファイルを1つずつ書く手間を削減しました。
+>**実装方法**
+>- ロード中に掃除機を動かすため、AnimSpriteRenderクラスを作成しました。
+>- GIFを直接扱えないため、29枚の連番DDS画像を時間経過に合わせて切り替えることで、アニメーションを再現しています。
+>- 時間経過でコマを切り替え、GIFアニメーションの再生が終わるとゲームが始まるようにしました。
+>- ロード処理を分割して実行することで、1フレームごとの負荷を減らし、アニメーションが止まらないような工夫をしました。
+>- sprintf_sと%02dを使用して、anim_01.dds〜anim_29.ddsのファイルパスをループで自動生成することで、パスを一つ一つ記述する手間を削減しました。
 
-### ◌.ゴミを置く場所の判定
+>**実装したことによる効果**
+> - ゲームのテーマに合った演出で、世界観を統一できました。
+> - 静止画だけの画面と比べて、待ち時間にも動きのある演出で楽しめるようになりました。
+
+
+### ◌ゴミを置く場所の判定
 ![ゴミを置く場所の判定](sprite/ray.png)
- - 空中から真下にレイを飛ばし、最初に当たった高さが床 〜 カーペットの間だと「上に何もない」と判定し、ゴミを設置。
- - 中心+上下左右の5点すべてが床ならOK(ゴミの半径ぶん家具に食い込まないように判定)
- - 他のごみと50以上離す(距離の2乗で比較し、sqrtを省いて高速化)ようにしている。
- - 100回まで引き直し、置ける場所が見つからなければ生成しない(無限ループの防止)
 
+>**実装理由**
+>- ゴミが家具やオブジェクトの中に生成されてしまい、掃除機で吸えずゲームがクリアできない可能性があったため
+>- 想定していない箇所にごみが生成される可能性があったため。
+
+>**実装方法**
+> - 空中から真下にレイを飛ばし、最初に当たった位置が床からカーペットまでの高さにあるか判定します。
+> - 中心と上下左右の5点を判定し、すべて床であればゴミを配置します。
+> - 他のゴミとの距離を50以上離し、重なりを防ぎます。
+> - 距離の2乗で比較することで、sqrtによる平方根計算を省略しています。
+> - 最大100回まで引き直しを行い配置位置を探し、見つからなければ生成しないことで無限ループを防止しています。
+
+>**実装したことによる効果**
+> - ゴミが家具やオブジェクトに埋まってしまう問題を防げるようになりました。
+> - プレイヤーがゴミを正常に吸い込めるようになり、ゲームの進行を妨げにくくなりました。
 
 ## 6. 今後の実装予定
  - 時間制限付きミッションの実装。
